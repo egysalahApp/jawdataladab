@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تدريبات تفاعلية: جودة الأدب ومصير المطالعة</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Noto Naskh Arabic Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Naskh Arabic', serif;
+            background-color: #ffffff; /* خلفية بيضاء بناءً على الطلب */
+            color: #111827; /* لون خط داكن للوضوح */
+        }
+        .correct-answer-bg {
+            background-color: #d1fae5 !important;
+            border-color: #10b981 !important;
+        }
+        .wrong-answer-bg {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+        }
+        .disabled-element {
+            pointer-events: none;
+            opacity: 0.85;
+        }
+        .tab-active {
+            border-bottom-width: 4px;
+            border-color: #4f46e5;
+            color: #4f46e5;
+            font-weight: 700;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* تكبير حجم الخطوط الافتراضية للوضوح */
+        p, span, label, select {
+            font-size: 1.125rem; /* 18px */
+            line-height: 1.75rem;
+        }
+        h3 {
+            font-size: 1.25rem; /* 20px */
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-indigo-700 text-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <!-- SVG Book Icon -->
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" class="w-10 h-10">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                    <div>
+                        <h1 class="text-2xl md:text-3xl font-bold">جودة الأدب ومصير المطالعة</h1>
+                        <p class="text-indigo-100 mt-1">تطبيق تفاعلي لدرس اللغة العربية للمرحلة الثانوية - الكاتب: يحيى الصوفي</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex flex-col items-center bg-indigo-900 px-5 py-2 rounded-xl border border-indigo-500">
+                    <span class="text-sm text-indigo-200">النتيجة</span>
+                    <div class="font-bold text-xl"><span id="score-display">0</span> / 19</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-5xl">
+        
+        <!-- إعداد ورابط القناة -->
+        <div class="bg-gray-50 border border-gray-200 rounded-2xl shadow-sm p-5 mb-8 flex flex-col md:flex-row items-center justify-between gap-4 fade-in">
+            <div class="flex items-center gap-3">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-indigo-600">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                </svg>
+                <span class="text-xl font-bold text-gray-800">إعداد/ محمود صلاح</span>
+            </div>
+            
+            <a href="https://www.youtube.com/egysalah" target="_blank" class="flex items-center gap-3 text-red-600 hover:text-red-700 hover:bg-red-50 px-4 py-2 rounded-lg transition duration-300">
+                <span class="text-xl font-bold">العربية السهلة</span>
+                <svg viewBox="0 0 24 24" fill="currentColor" class="w-10 h-10">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .501 6.186C0 8.07 0 12 0 12s0 3.93.501 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.377.505 9.377.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Welcome Card -->
+        <div class="bg-white rounded-2xl shadow-sm p-6 mb-8 border border-gray-200 border-r-8 border-r-indigo-500 fade-in">
+            <h2 class="text-2xl font-bold text-gray-900 mb-3 flex items-center gap-2">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" class="w-7 h-7 text-indigo-500">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                تعليمات التطبيق
+            </h2>
+            <p class="text-gray-700 text-lg leading-relaxed">عزيزي الطالب، يتضمن هذا التطبيق ثلاثة أقسام من التدريبات لتقييم فهمك لدرس "جودة الأدب ومصير المطالعة". أجب عن جميع الأسئلة ثم اضغط على زر "تحقق من الإجابات" في أسفل الصفحة لمعرفة نتيجتك. بالتوفيق!</p>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="flex flex-wrap border-b border-gray-300 mb-8 bg-gray-50 rounded-t-2xl overflow-hidden shadow-sm">
+            <button onclick="switchTab('mcq')" id="tab-mcq" class="flex-1 py-5 px-6 text-center text-gray-600 hover:bg-gray-100 focus:outline-none tab-active transition-colors flex justify-center items-center gap-2">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+                </svg>
+                اختيار من متعدد
+            </button>
+            <button onclick="switchTab('tf')" id="tab-tf" class="flex-1 py-5 px-6 text-center text-gray-600 hover:bg-gray-100 focus:outline-none transition-colors flex justify-center items-center gap-2">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                صواب أو خطأ
+            </button>
+            <button onclick="switchTab('matching')" id="tab-matching" class="flex-1 py-5 px-6 text-center text-gray-600 hover:bg-gray-100 focus:outline-none transition-colors flex justify-center items-center gap-2">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                </svg>
+                مطابقة المفاهيم
+            </button>
+        </div>
+
+        <form id="quiz-form" onsubmit="return false;">
+            
+            <!-- Section 1: MCQ -->
+            <div id="section-mcq" class="fade-in space-y-8">
+                
+                <!-- Q1 -->
+                <div class="bg-white rounded-2xl shadow-sm p-6 lg:p-8 border border-gray-200 question-card" id="card-q1">
+                    <h3 class="font-bold mb-5 text-indigo-900">1. ما المقصود بـ "التعقيب الصحفي" حسبما ورد في النص؟</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q1" value="wrong" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span>نص خيالي يهدف إلى إمتاع القارئ.</span>
+                        </label>
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q1" value="correct" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span class="font-medium">ضرب من الكتابة النثرية يرتبط بمقال سابق للكاتب نفسه أو لسواه.</span>
+                        </label>
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q1" value="wrong" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span>تحقيق صحفي يبحث في الجرائم الغامضة.</span>
+                        </label>
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q1" value="wrong" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span>قصيدة شعرية تتناول قضايا المجتمع.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="bg-white rounded-2xl shadow-sm p-6 lg:p-8 border border-gray-200 question-card" id="card-q2">
+                    <h3 class="font-bold mb-5 text-indigo-900">2. ما هو النمط الكتابي الغالب على هذا النص؟</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q2" value="wrong" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span>النمط السردي</span>
+                        </label>
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q2" value="wrong" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span>النمط الوصفي</span>
+                        </label>
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q2" value="wrong" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span>النمط التفسيري</span>
+                        </label>
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q2" value="correct" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span class="font-medium">النمط الحجاجي</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="bg-white rounded-2xl shadow-sm p-6 lg:p-8 border border-gray-200 question-card" id="card-q3">
+                    <h3 class="font-bold mb-5 text-indigo-900">3. ما هما السببان الإضافيان اللذان ذكرهما الكاتب لعزوف الجمهور عن القراءة؟</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q3" value="wrong" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span>الانشغال بالعمل وظهور التلفاز.</span>
+                        </label>
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q3" value="correct" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span class="font-medium">قلة جودة المعروض من الكتابة، وغياب الحرية.</span>
+                        </label>
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q3" value="wrong" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span>صعوبة اللغة وسوء الإخراج الفني للكتب.</span>
+                        </label>
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q3" value="wrong" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span>انتشار الألعاب الإلكترونية ووسائل التواصل.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="bg-white rounded-2xl shadow-sm p-6 lg:p-8 border border-gray-200 question-card" id="card-q4">
+                    <h3 class="font-bold mb-5 text-indigo-900">4. ماذا كانت نتيجة ظهور الإنترنت من وجهة نظر الكاتب؟</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q4" value="wrong" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span>القضاء التام على الكتاب الورقي.</span>
+                        </label>
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q4" value="correct" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span class="font-medium">فتح عالمًا كبيرًا للاطلاع واكتشاف أقلام جيدة غير مشهورة.</span>
+                        </label>
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q4" value="wrong" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span>تراجع مستوى الثقافة العامة لدى الشباب.</span>
+                        </label>
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q4" value="wrong" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span>سرقة الحقوق الفكرية للكتاب المشهورين.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="bg-white rounded-2xl shadow-sm p-6 lg:p-8 border border-gray-200 question-card" id="card-q5">
+                    <h3 class="font-bold mb-5 text-indigo-900">5. أي من الآتي يعد من مؤشرات النمط الحجاجي البارزة في النص؟</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q5" value="correct" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span class="font-medium">ظهور ضمير المتكلم "الأنا" والتقسيم المنطقي للأفكار.</span>
+                        </label>
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q5" value="wrong" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span>كثرة الصور البيانية والمحسنات البديعية.</span>
+                        </label>
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q5" value="wrong" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span>الاعتماد على تسلسل الأحداث الزمني.</span>
+                        </label>
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q5" value="wrong" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span>استخدام الأفعال الماضية بكثرة.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q6 -->
+                <div class="bg-white rounded-2xl shadow-sm p-6 lg:p-8 border border-gray-200 question-card" id="card-q6">
+                    <h3 class="font-bold mb-5 text-indigo-900">6. بم أنهى الكاتب نصه؟</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q6" value="wrong" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span>بدعوة صريحة لمقاطعة دور النشر.</span>
+                        </label>
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q6" value="correct" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span class="font-medium">بسؤال مفتوح يحث القارئ على التفكير ويفتح آفاقًا جديدة.</span>
+                        </label>
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q6" value="wrong" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span>بتلخيص لجميع النقاط التي ذكرها في البداية.</span>
+                        </label>
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q6" value="wrong" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span>بقصيدة شعرية تعبر عن رأيه.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q7 -->
+                <div class="bg-white rounded-2xl shadow-sm p-6 lg:p-8 border border-gray-200 question-card" id="card-q7">
+                    <h3 class="font-bold mb-5 text-indigo-900">7. ما الذي توصل إليه الكاتب من خلال تجربته الشخصية إبان حرب الخليج؟</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q7" value="correct" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span class="font-medium">أن غياب الحرية سبب تراجع نوعية الكتابة وبالتالي العزوف عن القراءة.</span>
+                        </label>
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q7" value="wrong" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span>أن الحروب تزيد من إقبال الناس على القراءة.</span>
+                        </label>
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q7" value="wrong" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span>أن المجلات الورقية أصبحت بلا فائدة.</span>
+                        </label>
+                        <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer hover:bg-indigo-50 transition">
+                            <input type="radio" name="q7" value="wrong" class="w-6 h-6 text-indigo-600 border-gray-300 ml-4 focus:ring-indigo-500">
+                            <span>أن الكتاب المشهورين لم يتأثروا بغياب الحرية.</span>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Section 2: True/False -->
+            <div id="section-tf" class="hidden fade-in space-y-6">
+                
+                <div class="bg-indigo-50 rounded-xl p-5 mb-6 border border-indigo-100 flex items-start gap-3">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" class="w-6 h-6 text-indigo-600 mt-1">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <p class="text-indigo-900 font-medium">اقرأ العبارات التالية جيدًا، ثم اختر (صواب) إذا كانت العبارة صحيحة، أو (خطأ) إذا كانت العبارة خاطئة.</p>
+                </div>
+
+                <!-- TF 1 -->
+                <div class="bg-white rounded-2xl shadow-sm p-6 lg:p-8 border border-gray-200 question-card flex flex-col md:flex-row md:items-center justify-between gap-6" id="card-tf1">
+                    <h3 class="font-bold text-gray-900 flex-1">1. التعقيب الصحفي لا بد أن يضيف شيئًا إلى الأطروحة التي عُرضت في المقال السابق وإلا سقط مسوغه.</h3>
+                    <div class="flex gap-4 min-w-[220px]">
+                        <label class="flex-1 text-center py-3 px-2 border-2 rounded-xl cursor-pointer hover:bg-green-50 transition relative group">
+                            <input type="radio" name="tf1" value="correct" class="hidden">
+                            <span class="font-bold text-green-700 flex justify-center items-center gap-2">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                صواب
+                            </span>
+                        </label>
+                        <label class="flex-1 text-center py-3 px-2 border-2 rounded-xl cursor-pointer hover:bg-red-50 transition relative group">
+                            <input type="radio" name="tf1" value="wrong" class="hidden">
+                            <span class="font-bold text-red-700 flex justify-center items-center gap-2">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                                خطأ
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- TF 2 -->
+                <div class="bg-white rounded-2xl shadow-sm p-6 lg:p-8 border border-gray-200 question-card flex flex-col md:flex-row md:items-center justify-between gap-6" id="card-tf2">
+                    <h3 class="font-bold text-gray-900 flex-1">2. اعتمد الكاتب في مقاله على الحقائق العامة فقط دون التطرق لتجربته الشخصية.</h3>
+                    <div class="flex gap-4 min-w-[220px]">
+                        <label class="flex-1 text-center py-3 px-2 border-2 rounded-xl cursor-pointer hover:bg-green-50 transition relative group">
+                            <input type="radio" name="tf2" value="wrong" class="hidden">
+                            <span class="font-bold text-green-700 flex justify-center items-center gap-2">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                صواب
+                            </span>
+                        </label>
+                        <label class="flex-1 text-center py-3 px-2 border-2 rounded-xl cursor-pointer hover:bg-red-50 transition relative group">
+                            <input type="radio" name="tf2" value="correct" class="hidden">
+                            <span class="font-bold text-red-700 flex justify-center items-center gap-2">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                                خطأ
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- TF 3 -->
+                <div class="bg-white rounded-2xl shadow-sm p-6 lg:p-8 border border-gray-200 question-card flex flex-col md:flex-row md:items-center justify-between gap-6" id="card-tf3">
+                    <h3 class="font-bold text-gray-900 flex-1">3. كثرة التساؤلات في النص (مثل: وتساءلت عن السر، وأخيرًا تساءلت) تُضعف الحجة ولا تخدم النمط الحجاجي.</h3>
+                    <div class="flex gap-4 min-w-[220px]">
+                        <label class="flex-1 text-center py-3 px-2 border-2 rounded-xl cursor-pointer hover:bg-green-50 transition relative group">
+                            <input type="radio" name="tf3" value="wrong" class="hidden">
+                            <span class="font-bold text-green-700 flex justify-center items-center gap-2">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                صواب
+                            </span>
+                        </label>
+                        <label class="flex-1 text-center py-3 px-2 border-2 rounded-xl cursor-pointer hover:bg-red-50 transition relative group">
+                            <input type="radio" name="tf3" value="correct" class="hidden">
+                            <span class="font-bold text-red-700 flex justify-center items-center gap-2">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                                خطأ
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- TF 4 -->
+                <div class="bg-white rounded-2xl shadow-sm p-6 lg:p-8 border border-gray-200 question-card flex flex-col md:flex-row md:items-center justify-between gap-6" id="card-tf4">
+                    <h3 class="font-bold text-gray-900 flex-1">4. استنتج الكاتب في النهاية أن القراءة والكتابة الجيدة توصلان إلى السعادة.</h3>
+                    <div class="flex gap-4 min-w-[220px]">
+                        <label class="flex-1 text-center py-3 px-2 border-2 rounded-xl cursor-pointer hover:bg-green-50 transition relative group">
+                            <input type="radio" name="tf4" value="correct" class="hidden">
+                            <span class="font-bold text-green-700 flex justify-center items-center gap-2">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                صواب
+                            </span>
+                        </label>
+                        <label class="flex-1 text-center py-3 px-2 border-2 rounded-xl cursor-pointer hover:bg-red-50 transition relative group">
+                            <input type="radio" name="tf4" value="wrong" class="hidden">
+                            <span class="font-bold text-red-700 flex justify-center items-center gap-2">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                                خطأ
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- TF 5 -->
+                <div class="bg-white rounded-2xl shadow-sm p-6 lg:p-8 border border-gray-200 question-card flex flex-col md:flex-row md:items-center justify-between gap-6" id="card-tf5">
+                    <h3 class="font-bold text-gray-900 flex-1">5. يمكن للتعقيب الصحفي أن يكون تعقيبًا للكاتب نفسه على مقال سبق أن كتبه.</h3>
+                    <div class="flex gap-4 min-w-[220px]">
+                        <label class="flex-1 text-center py-3 px-2 border-2 rounded-xl cursor-pointer hover:bg-green-50 transition relative group">
+                            <input type="radio" name="tf5" value="correct" class="hidden">
+                            <span class="font-bold text-green-700 flex justify-center items-center gap-2">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                صواب
+                            </span>
+                        </label>
+                        <label class="flex-1 text-center py-3 px-2 border-2 rounded-xl cursor-pointer hover:bg-red-50 transition relative group">
+                            <input type="radio" name="tf5" value="wrong" class="hidden">
+                            <span class="font-bold text-red-700 flex justify-center items-center gap-2">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                                خطأ
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- TF 6 -->
+                <div class="bg-white rounded-2xl shadow-sm p-6 lg:p-8 border border-gray-200 question-card flex flex-col md:flex-row md:items-center justify-between gap-6" id="card-tf6">
+                    <h3 class="font-bold text-gray-900 flex-1">6. يبدأ الكاتب مقالته بتقديم النتيجة النهائية، ثم ينتقل بعد ذلك لعرض الأطروحة.</h3>
+                    <div class="flex gap-4 min-w-[220px]">
+                        <label class="flex-1 text-center py-3 px-2 border-2 rounded-xl cursor-pointer hover:bg-green-50 transition relative group">
+                            <input type="radio" name="tf6" value="wrong" class="hidden">
+                            <span class="font-bold text-green-700 flex justify-center items-center gap-2">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                صواب
+                            </span>
+                        </label>
+                        <label class="flex-1 text-center py-3 px-2 border-2 rounded-xl cursor-pointer hover:bg-red-50 transition relative group">
+                            <input type="radio" name="tf6" value="correct" class="hidden">
+                            <span class="font-bold text-red-700 flex justify-center items-center gap-2">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                                خطأ
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- TF 7 -->
+                <div class="bg-white rounded-2xl shadow-sm p-6 lg:p-8 border border-gray-200 question-card flex flex-col md:flex-row md:items-center justify-between gap-6" id="card-tf7">
+                    <h3 class="font-bold text-gray-900 flex-1">7. غلاء أسعار كتب المؤلفين المشهورين هو السبب الوحيد الذي ذكره الكاتب لعزوف الناس عن القراءة.</h3>
+                    <div class="flex gap-4 min-w-[220px]">
+                        <label class="flex-1 text-center py-3 px-2 border-2 rounded-xl cursor-pointer hover:bg-green-50 transition relative group">
+                            <input type="radio" name="tf7" value="wrong" class="hidden">
+                            <span class="font-bold text-green-700 flex justify-center items-center gap-2">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                صواب
+                            </span>
+                        </label>
+                        <label class="flex-1 text-center py-3 px-2 border-2 rounded-xl cursor-pointer hover:bg-red-50 transition relative group">
+                            <input type="radio" name="tf7" value="correct" class="hidden">
+                            <span class="font-bold text-red-700 flex justify-center items-center gap-2">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                                خطأ
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Section 3: Matching -->
+            <div id="section-matching" class="hidden fade-in space-y-6">
+                <div class="bg-yellow-50 border border-yellow-200 rounded-2xl p-6 mb-6 flex items-start gap-4">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" class="w-8 h-8 text-yellow-600">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                    </svg>
+                    <p class="text-yellow-800 font-bold mt-1">اختر من القائمة المنسدلة العنصر المناسب الذي يطابق المفهوم في كل سؤال.</p>
+                </div>
+
+                <div class="grid gap-6">
+                    <!-- Match 1 -->
+                    <div class="bg-white rounded-2xl shadow-sm p-6 lg:p-8 border border-gray-200 question-card flex flex-col md:flex-row md:items-center justify-between" id="card-match1">
+                        <h3 class="font-bold text-gray-900 mb-4 md:mb-0">1. أدوات الاستنتاج في النص:</h3>
+                        <select name="match1" class="w-full md:w-1/2 p-4 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-gray-50 outline-none cursor-pointer">
+                            <option value="">-- اختر الإجابة الصحيحة --</option>
+                            <option value="wrong1">الفاء، حتى، لام التعليل</option>
+                            <option value="correct">إذا، هكذا، وهذا ما</option>
+                            <option value="wrong2">إما، أو، أما، فـ</option>
+                            <option value="wrong3">بالطبع، طبعًا، ألا وهو</option>
+                        </select>
+                    </div>
+
+                    <!-- Match 2 -->
+                    <div class="bg-white rounded-2xl shadow-sm p-6 lg:p-8 border border-gray-200 question-card flex flex-col md:flex-row md:items-center justify-between" id="card-match2">
+                        <h3 class="font-bold text-gray-900 mb-4 md:mb-0">2. أدوات التقسيم في النص:</h3>
+                        <select name="match2" class="w-full md:w-1/2 p-4 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-gray-50 outline-none cursor-pointer">
+                            <option value="">-- اختر الإجابة الصحيحة --</option>
+                            <option value="wrong1">الفاء، حتى، لام التعليل</option>
+                            <option value="wrong2">بل</option>
+                            <option value="correct">إما، أو، أما، فـ</option>
+                            <option value="wrong3">بالطبع، طبعًا، ألا وهو</option>
+                        </select>
+                    </div>
+
+                    <!-- Match 3 -->
+                    <div class="bg-white rounded-2xl shadow-sm p-6 lg:p-8 border border-gray-200 question-card flex flex-col md:flex-row md:items-center justify-between" id="card-match3">
+                        <h3 class="font-bold text-gray-900 mb-4 md:mb-0">3. المقطع الأول يمثل:</h3>
+                        <select name="match3" class="w-full md:w-1/2 p-4 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-gray-50 outline-none cursor-pointer">
+                            <option value="">-- اختر الإجابة الصحيحة --</option>
+                            <option value="correct">الأطروحة (إشكالية العزوف عن القراءة)</option>
+                            <option value="wrong1">سيرورة الحجاج (أسباب العزوف عن القراءة)</option>
+                            <option value="wrong2">النتيجة (حافزان مهمان للقراءة)</option>
+                        </select>
+                    </div>
+
+                    <!-- Match 4 -->
+                    <div class="bg-white rounded-2xl shadow-sm p-6 lg:p-8 border border-gray-200 question-card flex flex-col md:flex-row md:items-center justify-between" id="card-match4">
+                        <h3 class="font-bold text-gray-900 mb-4 md:mb-0">4. المقطع الثاني يمثل:</h3>
+                        <select name="match4" class="w-full md:w-1/2 p-4 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-gray-50 outline-none cursor-pointer">
+                            <option value="">-- اختر الإجابة الصحيحة --</option>
+                            <option value="wrong1">الأطروحة (إشكالية العزوف عن القراءة)</option>
+                            <option value="correct">سيرورة الحجاج (أسباب العزوف عن القراءة)</option>
+                            <option value="wrong2">النتيجة (حافزان مهمان للقراءة)</option>
+                        </select>
+                    </div>
+
+                    <!-- Match 5 -->
+                    <div class="bg-white rounded-2xl shadow-sm p-6 lg:p-8 border border-gray-200 question-card flex flex-col md:flex-row md:items-center justify-between" id="card-match5">
+                        <h3 class="font-bold text-gray-900 mb-4 md:mb-0">5. المقطع الثالث يمثل:</h3>
+                        <select name="match5" class="w-full md:w-1/2 p-4 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-gray-50 outline-none cursor-pointer">
+                            <option value="">-- اختر الإجابة الصحيحة --</option>
+                            <option value="wrong1">الأطروحة (إشكالية العزوف عن القراءة)</option>
+                            <option value="wrong2">سيرورة الحجاج (أسباب العزوف عن القراءة)</option>
+                            <option value="correct">النتيجة (حافزان مهمان للقراءة)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Area -->
+            <div class="mt-12 mb-10 text-center">
+                <button type="button" onclick="checkAnswers()" id="submit-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-5 px-12 rounded-full shadow-xl transform transition duration-300 hover:scale-105 focus:outline-none focus:ring-4 focus:ring-indigo-300 text-xl flex items-center gap-3 mx-auto">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" class="w-7 h-7">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    تحقق من الإجابات
+                </button>
+                <button type="button" onclick="location.reload()" id="retry-btn" class="hidden bg-gray-700 hover:bg-gray-800 text-white font-bold py-5 px-12 rounded-full shadow-xl transform transition duration-300 hover:scale-105 focus:outline-none focus:ring-4 focus:ring-gray-300 text-xl flex items-center gap-3 mx-auto">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" class="w-7 h-7">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    إعادة الاختبار
+                </button>
+            </div>
+
+        </form>
+    </main>
+
+    <!-- Result Modal -->
+    <div id="result-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-gray-900 bg-opacity-70 transition-opacity backdrop-blur-sm">
+        <div class="bg-white rounded-3xl shadow-2xl p-10 max-w-md w-full mx-4 text-center transform scale-95 transition-transform" id="modal-content">
+            <div id="modal-icon" class="text-7xl mb-6"></div>
+            <h2 id="modal-title" class="text-4xl font-extrabold mb-3"></h2>
+            <p id="modal-message" class="text-gray-600 mb-8 text-xl leading-relaxed"></p>
+            <div class="bg-indigo-50 rounded-2xl p-6 mb-8 border border-indigo-100">
+                <span class="block text-lg text-indigo-800 font-bold mb-2">النتيجة النهائية</span>
+                <span class="text-5xl font-extrabold text-indigo-600" id="modal-score"></span>
+            </div>
+            <button onclick="closeModal()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-6 rounded-xl transition-colors text-xl">
+                مراجعة الإجابات
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 border-t border-gray-200 py-8 mt-auto">
+        <div class="container mx-auto px-4 text-center text-gray-500 font-medium">
+            <p>تطبيق تعليمي لمادة اللغة العربية - المرحلة الثانوية &copy; 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tab switching logic
+        function switchTab(tabId) {
+            document.getElementById('section-mcq').classList.add('hidden');
+            document.getElementById('section-tf').classList.add('hidden');
+            document.getElementById('section-matching').classList.add('hidden');
+            
+            const tabs = ['mcq', 'tf', 'matching'];
+            tabs.forEach(t => {
+                document.getElementById('tab-' + t).classList.remove('tab-active', 'text-indigo-700', 'bg-white');
+                document.getElementById('tab-' + t).classList.add('text-gray-600');
+            });
+            
+            document.getElementById('section-' + tabId).classList.remove('hidden');
+            
+            const activeTab = document.getElementById('tab-' + tabId);
+            activeTab.classList.remove('text-gray-600');
+            activeTab.classList.add('tab-active', 'text-indigo-700', 'bg-white');
+        }
+
+        // Add visual styling when a radio box is selected
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const groupName = this.getAttribute('name');
+                document.querySelectorAll(`input[name="${groupName}"]`).forEach(sibling => {
+                    sibling.closest('label').classList.remove('bg-indigo-100', 'border-indigo-400');
+                });
+                this.closest('label').classList.add('bg-indigo-100', 'border-indigo-400');
+            });
+        });
+
+        // Add feedback message elements
+        function appendFeedback(parentId, isCorrect, correctAnswerText = "") {
+            const parentElement = document.getElementById(parentId);
+            
+            // Remove existing feedback if any
+            const existingFeedback = parentElement.querySelector('.feedback-msg');
+            if(existingFeedback) {
+                existingFeedback.remove();
+            }
+
+            const feedbackDiv = document.createElement('div');
+            
+            if (isCorrect) {
+                feedbackDiv.className = 'feedback-msg mt-5 p-4 rounded-xl bg-green-100 text-green-800 font-bold text-xl flex items-center gap-2 border border-green-300';
+                feedbackDiv.innerHTML = `<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> إجابة صحيحة`;
+            } else {
+                feedbackDiv.className = 'feedback-msg mt-5 p-4 rounded-xl bg-red-100 text-red-800 font-bold text-xl flex flex-col gap-2 border border-red-300';
+                let content = `<div class="flex items-center gap-2"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg> <span>إجابة خاطئة</span></div>`;
+                if(correctAnswerText !== "") {
+                    content += `<div class="text-sm md:text-base font-medium text-red-700 mt-1 flex items-center gap-1"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg> الإجابة الصحيحة: ${correctAnswerText}</div>`;
+                }
+                feedbackDiv.innerHTML = content;
+            }
+            
+            parentElement.appendChild(feedbackDiv);
+        }
+
+        function checkAnswers() {
+            let score = 0;
+            const totalQuestions = 19; // 7 MCQ + 7 T/F + 5 Matching
+            
+            const mcqQuestions = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7'];
+            const tfQuestions = ['tf1', 'tf2', 'tf3', 'tf4', 'tf5', 'tf6', 'tf7'];
+            const matchQuestions = ['match1', 'match2', 'match3', 'match4', 'match5'];
+            
+            const allQuestions = [...mcqQuestions, ...tfQuestions, ...matchQuestions];
+            let allAnswered = true;
+
+            allQuestions.forEach(q => {
+                if(q.startsWith('match')) {
+                    const select = document.querySelector(`select[name="${q}"]`);
+                    if(select.value === "") allAnswered = false;
+                } else {
+                    const checked = document.querySelector(`input[name="${q}"]:checked`);
+                    if(!checked) allAnswered = false;
+                }
+            });
+
+            if(!allAnswered) {
+                alert("الرجاء الإجابة على جميع الأسئلة في كافة الأقسام قبل التحقق.");
+                return;
+            }
+
+            // Check MCQ and T/F
+            [...mcqQuestions, ...tfQuestions].forEach(group => {
+                const selected = document.querySelector(`input[name="${group}"]:checked`);
+                const allLabels = document.querySelectorAll(`input[name="${group}"]`);
+                let correctAnswerText = "";
+                
+                // Find correct answer text for feedback
+                allLabels.forEach(input => {
+                    if(input.value === 'correct') {
+                        correctAnswerText = input.nextElementSibling.innerText.trim();
+                    }
+                });
+
+                allLabels.forEach(input => {
+                    const label = input.closest('label');
+                    label.classList.remove('correct-answer-bg', 'wrong-answer-bg', 'bg-indigo-100', 'border-indigo-400');
+                    if(input.value === 'correct') {
+                         label.classList.add('correct-answer-bg');
+                    }
+                });
+
+                if (selected) {
+                    if (selected.value === 'correct') {
+                        score++;
+                        appendFeedback(`card-${group}`, true);
+                    } else {
+                        selected.closest('label').classList.add('wrong-answer-bg');
+                        appendFeedback(`card-${group}`, false, correctAnswerText);
+                    }
+                }
+            });
+
+            // Check Dropdown answers (Matching)
+            matchQuestions.forEach(group => {
+                const select = document.querySelector(`select[name="${group}"]`);
+                select.classList.remove('correct-answer-bg', 'wrong-answer-bg', 'bg-gray-50');
+                
+                let correctText = "";
+                Array.from(select.options).forEach(opt => {
+                    if(opt.value === 'correct') correctText = opt.text;
+                });
+
+                if (select.value === 'correct') {
+                    score++;
+                    select.classList.add('correct-answer-bg');
+                    appendFeedback(`card-${group}`, true);
+                } else {
+                    select.classList.add('wrong-answer-bg');
+                    appendFeedback(`card-${group}`, false, correctText);
+                }
+            });
+
+            // Update UI 
+            document.getElementById('score-display').textContent = score;
+            
+            // Disable all inputs
+            document.getElementById('quiz-form').classList.add('disabled-element');
+            
+            // Swap buttons
+            document.getElementById('submit-btn').classList.add('hidden');
+            document.getElementById('retry-btn').classList.remove('hidden');
+            document.getElementById('retry-btn').classList.add('flex');
+
+            // Show Modal
+            showModal(score, totalQuestions);
+        }
+
+        function showModal(score, total) {
+            const modal = document.getElementById('result-modal');
+            const icon = document.getElementById('modal-icon');
+            const title = document.getElementById('modal-title');
+            const message = document.getElementById('modal-message');
+            const scoreDisplay = document.getElementById('modal-score');
+            const modalContent = document.getElementById('modal-content');
+
+            scoreDisplay.textContent = `${score} / ${total}`;
+
+            const percentage = score / total;
+
+            if (percentage === 1) {
+                icon.innerHTML = '🏆';
+                title.textContent = 'عمل رائع';
+                title.className = 'text-4xl font-extrabold mb-3 text-yellow-500';
+                message.textContent = 'أجبت على جميع الأسئلة بشكل صحيح، أنت تتقن هذا الدرس تمامًا.';
+            } else if (percentage >= 0.75) {
+                icon.innerHTML = '🌟';
+                title.textContent = 'جيد جدًا';
+                title.className = 'text-4xl font-extrabold mb-3 text-green-500';
+                message.textContent = 'مستواك ممتاز، استمر في المراجعة لتحصل على العلامة الكاملة.';
+            } else if (percentage >= 0.5) {
+                icon.innerHTML = '👍';
+                title.textContent = 'مقبول';
+                title.className = 'text-4xl font-extrabold mb-3 text-blue-500';
+                message.textContent = 'اجتزت الاختبار بنجاح، لكن ننصحك بمراجعة درس "جودة الأدب" مرة أخرى.';
+            } else {
+                icon.innerHTML = '📚';
+                title.textContent = 'تحتاج لمراجعة';
+                title.className = 'text-4xl font-extrabold mb-3 text-red-500';
+                message.textContent = 'عليك قراءة ملخص الدرس والخريطة الذهنية بتركيز وإعادة المحاولة.';
+            }
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('result-modal');
+            const modalContent = document.getElementById('modal-content');
+            
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 200);
+        }
+    </script>
+</body>
+</html>
